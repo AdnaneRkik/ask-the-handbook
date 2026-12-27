@@ -1,0 +1,14 @@
+{
+  "name": "ask-the-handbook",
+  "version": "1.0.0",
+  "description": "Answers questions from a set of documents, shows the exact quote, and offers the same search as an MCP server.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "index": "node scripts/build-index.mjs",
+    "eval": "node eval/run.mjs",
+    "start": "npx wrangler pages dev public --ai AI"
+  }
+}
