@@ -6,8 +6,16 @@
   <title>Ask the Handbook: document answers with proof, and an MCP server | Adnane R. Automations</title>
   <meta name="description" content="Ask a made-up company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/ask-the-handbook/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/ask-the-handbook/" />
+  <meta property="og:title" content="Ask the Handbook: document answers with proof, and an MCP server" />
+  <meta property="og:description" content="Ask a made-up company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/ask-the-handbook/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=3" />
   <style>
     .askrow { display: flex; gap: 10px; } .askrow input { flex: 1; min-width: 0; }
     @media (max-width: 560px) { .askrow { flex-direction: column; } }
@@ -22,11 +30,12 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
     <span class="tag">Demo with made-up data</span>
     <h1>Ask the Handbook</h1>
     <p class="lead">Brindlewick Cycles is a made-up bike wholesaler with a short staff handbook. Ask it something. You get the answer with the exact words it came from, or a plain "not in the handbook".</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>Cloudflare Workers AI, MCP</dd></div><div><dt>Useful when</dt><dd>Staff keep asking the same questions</dd></div><div><dt>Test result</dt><dd>28 of 32 questions right, each answer with its source</dd></div></dl>
 
     <section class="panel">
       <form id="form" class="askrow"><input type="text" id="q" maxlength="300" placeholder="For example: when do we treat a parcel as lost?" aria-label="Your question" autocomplete="off" /><button class="btn btn--main" id="go">Ask</button></form>
