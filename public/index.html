@@ -88,8 +88,9 @@
     (function () {
       const $ = (id) => document.getElementById(id);
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-      ["How many days do customers have to return something?", "Is crash damage covered by the frame warranty?", "I clicked a link in a strange email, what now?", "Do we ship to Canada?", "Are all returns free forever?"].forEach((q) => {
-        const b = el("button", "btn", q); b.type = "button"; b.onclick = () => { $("q").value = q; ask(q); }; $("sugg").append(b);
+      let recorded = [];  // answers saved from real runs, so a sample also works when the free AI allowance is used up
+      ["How many days does someone have to send back an unused item?", "Is crash damage covered by the frame warranty?", "I clicked a link in a strange email, what now?", "Do we ship to Canada?", "Are all returns free forever?"].forEach((q) => {
+        const b = el("button", "btn", q); b.type = "button"; b.onclick = () => { $("q").value = q; const r = recorded.find((x) => x.question === q); if (r) { $("error").hidden = true; render(r); } else ask(q); }; $("sugg").append(b);
       });
       // shows the quote highlighted inside its passage
       function passage(p, quote) {
@@ -103,6 +104,7 @@
         const box = $("result"); box.textContent = ""; box.hidden = false;
         const head = { answered: ["ok", "Answer found, quote checked"], not_found: ["warn", "Not in the handbook"], unconfirmed: ["warn", "Held back"], search_only: ["", "Search results only"] }[r.status];
         box.append(el("span", "pill" + (head[0] ? " pill--" + head[0] : ""), head[1]));
+        if (r.recorded) box.append(el("p", "muted", "Example, recorded in the test run: " + r.question)), box.lastChild.style.margin = "12px 0 0";
         if (r.status === "answered") box.append(el("p", "ans", r.answer), passage(r.source, r.quote));
         else box.append(el("p", "ans", { not_found: "The handbook does not say. These are the closest passages.", unconfirmed: "The AI gave an answer, but it failed a check, so it is not shown. " + (r.reason || "") + " These are the closest passages.", search_only: "The free AI allowance is used up or the service is busy, so there is no written answer. These are the closest passages." }[r.status]));
         const rest = r.passages.filter((p) => !r.source || p.id !== r.source.id).slice(0, r.status === "answered" ? 4 : 3);
@@ -126,6 +128,7 @@
         busy = false; $("go").disabled = false; $("go").textContent = "Ask";
       }
       $("form").onsubmit = (e) => { e.preventDefault(); const q = $("q").value.trim(); if (q) ask(q); else $("q").focus(); };
+      fetch("samples.json").then((r) => r.json()).then((s) => { recorded = s; if ($("result").hidden && !busy) render(s[0]); });
       fetch("score.json").then((r) => r.json()).then((s) => {
         $("score").textContent = "It got " + s.correct + " of " + s.total + " test questions right. These are the ones it missed:";
         const t = $("misses"), h = el("tr"); ["Question", "What it did"].forEach((x) => h.append(el("th", "", x))); t.append(h);

@@ -1,0 +1,22 @@
+[
+ {
+  "question": "How many days does someone have to send back an unused item?",
+  "recorded": "2026-12-27",
+  "status": "answered",
+  "answer": "Customers are allowed to return unused items within a 45-day window following delivery.",
+  "source": {
+   "id": "02-1",
+   "document": "Returns and warranty",
+   "section": "Return window",
+   "text": "Customers can return unused items within 45 days of delivery. The item must be in its original packaging. Every return needs a return number, given by the support team before the parcel is sent."
+  },
+  "passages": [
+   {
+    "id": "02-1",
+    "document": "Returns and warranty",
+    "section": "Return window",
+    "text": "Customers can return unused items within 45 days of delivery. The item must be in its original packaging. Every return needs a return number, given by the support team before the parcel is sent."
+   }
+  ]
+ }
+]

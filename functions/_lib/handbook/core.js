@@ -15,13 +15,17 @@ const AVG = DOCS.reduce((n, d) => n + d.length, 0) / DOCS.length;
 const DF = {};
 DOCS.forEach((d) => new Set(d).forEach((w) => { DF[w] = (DF[w] || 0) + 1; }));
 
-export function keywordSearch(question) {
-  const q = [...new Set(words(question))];
+// Used only when the AI service is not available and search by meaning is off.
+const SAME = [["vacation", "holiday", "leave"], ["refund", "money"], ["sick", "ill", "absence", "doctor"], ["return", "send", "back"], ["broken", "damaged", "crash", "cracked"], ["package", "parcel"], ["lost", "missing", "arrived"], ["shipping", "delivery", "dispatch"], ["phishing", "strange", "suspicious"], ["guarantee", "warranty"], ["discount", "price"]].map((g) => g.map(stem));
+
+export function keywordSearch(question, loose = false) {
+  const own = new Set(words(question).filter((w) => !loose || !["get", "never", "need", "want", "now"].includes(w)));
+  const q = [...new Set([...own, ...(loose ? SAME.filter((g) => g.some((w) => own.has(w))).flat() : [])])];  // the visitor's own words count most
   return PASSAGES.map((p, i) => {
     let s = 0;
     for (const w of q) {
       const f = DOCS[i].filter((x) => x === w).length;
-      if (f) s += Math.log(1 + (DOCS.length - DF[w] + 0.5) / (DF[w] + 0.5)) * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * DOCS[i].length / AVG));
+      if (f) s += (own.has(w) ? 1 : 0.4) * Math.log(1 + (DOCS.length - DF[w] + 0.5) / (DF[w] + 0.5)) * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * DOCS[i].length / AVG));
     }
     return { p, s };
   }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
@@ -33,8 +37,7 @@ const view = (p) => ({ id: p.id, document: p.doc, section: p.title, text: p.text
 // Meaning search and keyword search are ranked separately, then combined by rank.
 // If the AI service is not available, keyword search still works.
 export async function search(ai, question, limit = 5) {
-  const byWord = keywordSearch(question);
-  let byMeaning = [], mode = "keyword";
+  let byWord = keywordSearch(question), byMeaning = [], mode = "keyword";
   if (ai) {
     try {
       const r = await ai.run(EMBED_MODEL, { text: [QUERY_PREFIX + question], pooling: "cls" });
@@ -43,6 +46,7 @@ export async function search(ai, question, limit = 5) {
       mode = "meaning and keyword";
     } catch (e) { /* keyword results are still useful */ }
   }
+  if (mode === "keyword") byWord = keywordSearch(question, true);
   const score = new Map();
   [byMeaning, byWord].forEach((list) => list.slice(0, 10).forEach((x, rank) => score.set(x.p, (score.get(x.p) || 0) + 1 / (20 + rank))));
   const passages = [...score.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([p]) => view(p));

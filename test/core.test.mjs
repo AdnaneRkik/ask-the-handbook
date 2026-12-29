@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ask, search, verify, parseJson, readDocument, documentNames, talksToAi, CHAT_MODEL } from "../functions/_lib/handbook/core.js";
+import { readFileSync } from "node:fs";
+import { ask, search, keywordSearch, verify, parseJson, readDocument, documentNames, talksToAi, CHAT_MODEL } from "../functions/_lib/handbook/core.js";
 import { PASSAGES } from "../functions/_lib/handbook/index-data.js";
 import { onRequest } from "../functions/mcp/handbook.js";
 import { onRequestPost } from "../functions/api/handbook.js";
@@ -92,3 +93,17 @@ test("the API refuses calls from other websites", async () => {
   assert.equal(r.status, 403);
 });
 test("every document can be read", () => documentNames().forEach((d) => assert.ok(readDocument(d))));
+
+test("without the AI service, other words for the same thing still find the passage", async () => {
+  const r = await search(null, "How much vacation do I get?");
+  assert.equal(r.mode, "keyword");
+  assert.ok(r.passages.slice(0, 2).some((p) => p.section === "Holiday allowance"));
+  assert.ok(!keywordSearch("How much vacation do I get?").some((x) => x.p.title === "Holiday allowance"), "the wider search is off when the AI service works");
+});
+
+test("the recorded example on the page is still true to the handbook", () => {
+  for (const s of JSON.parse(readFileSync(new URL("../public/samples.json", import.meta.url)))) {
+    const p = JSON.parse(readFileSync(new URL("../public/handbook.json", import.meta.url))).find((x) => x.id === s.source?.id);
+    if (s.status === "answered") { assert.equal(s.source.text, p.text); for (const n of s.answer.match(/\d+/g) || []) assert.ok(p.text.includes(n)); }
+  }
+});
