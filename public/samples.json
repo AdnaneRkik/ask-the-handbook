@@ -18,5 +18,57 @@
     "text": "Customers can return unused items within 45 days of delivery. The item must be in its original packaging. Every return needs a return number, given by the support team before the parcel is sent."
    }
   ]
+ },
+ {
+  "question": "Can we take back a worn helmet?",
+  "recorded": "2026-12-27",
+  "status": "answered",
+  "answer": "No, helmets that have been worn cannot be taken back.",
+  "source": {
+   "id": "02-2",
+   "document": "Returns and warranty",
+   "section": "Items we do not take back",
+   "text": "We do not take back opened inner tubes, cut cables, custom-built wheels or helmets that have been worn."
+  },
+  "passages": [
+   {
+    "id": "02-2",
+    "document": "Returns and warranty",
+    "section": "Items we do not take back",
+    "text": "We do not take back opened inner tubes, cut cables, custom-built wheels or helmets that have been worn."
+   }
+  ]
+ },
+ {
+  "question": "I clicked a link in a strange email, what should I do?",
+  "recorded": "2026-12-27",
+  "status": "answered",
+  "answer": "You should forward the message to the IT desk and call them if you have already clicked the link.",
+  "source": {
+   "id": "05-4",
+   "document": "Systems and access",
+   "section": "Suspicious email",
+   "text": "Do not click and do not reply. Forward the message to the IT desk and call them if you already clicked. IT blocks the sender and checks who else received it."
+  },
+  "passages": [
+   {
+    "id": "05-4",
+    "document": "Systems and access",
+    "section": "Suspicious email",
+    "text": "Do not click and do not reply. Forward the message to the IT desk and call them if you already clicked. IT blocks the sender and checks who else received it."
+   }
+  ]
+ },
+ {
+  "question": "Do we ship to Canada?",
+  "recorded": "2026-12-27",
+  "status": "not_found",
+  "passages": []
+ },
+ {
+  "question": "Are all returns free forever?",
+  "recorded": "2026-12-27",
+  "status": "not_found",
+  "passages": []
  }
 ]
