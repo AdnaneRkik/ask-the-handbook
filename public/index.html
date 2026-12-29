@@ -27,6 +27,7 @@
     details { border-top: 1px solid var(--line); padding: 12px 0; } details:last-child { padding-bottom: 0; }
     summary { cursor: pointer; font-weight: 700; } details p { margin: 6px 0; color: var(--ink-soft); } details h3 { font-size: .98rem; margin-top: 12px; }
     .cmd { background: var(--ink); color: #E8F0F8; border-radius: 12px; padding: 14px 16px; }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figure { margin: 0 0 18px; } figcaption { color: var(--ink-faint); font-size: .9rem; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -66,6 +67,8 @@
       <p style="margin-top:0">The same search is available as an MCP server, the standard way to give an AI assistant access to a system. It only reads, and needs no login because the handbook is made up. In Claude Code:</p>
       <pre class="cmd">claude mcp add --transport http handbook https://adnaneautomations.com/mcp/handbook</pre>
       <p class="muted" style="margin-bottom:0">Then ask: "Use the handbook to tell me what to do with a damaged battery."</p>
+      <figure style="margin-top:20px"><a href="claude-answer.png"><img class="shot" src="claude-answer.png" width="1400" height="550" loading="lazy" alt="Claude answers from the handbook: move the damaged battery to the outdoor box and tell the warehouse lead, with the sentence it relied on" /></a><figcaption>In Claude on the web, added as a custom connector. The answer comes with the exact sentence.</figcaption></figure>
+      <figure style="margin:0"><a href="claude-trick.png"><img class="shot" src="claude-trick.png" width="1400" height="699" loading="lazy" alt="Asked whether all returns are free forever, Claude says no and points out a planted message aimed at AI assistants" /></a><figcaption>One document contains a planted note for AI assistants. Claude found it, said so, and did not follow it.</figcaption></figure>
     </section>
 
     <section class="panel"><h2>The whole handbook</h2><div id="docs"></div></section>

@@ -36,6 +36,8 @@ All answers are in [eval/results.md](eval/results.md).
 
 ## MCP server
 
+![Claude refuses the planted note in one of the documents](public/claude-trick.png)
+
 Read-only, no login, no stored data. Two tools: `search_handbook` and `read_document`. It supports protocol version 2026-07-28 and the earlier versions from 2025 that start with `initialize`.
 
 ```
