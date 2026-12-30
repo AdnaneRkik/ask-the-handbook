@@ -5,7 +5,7 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { "C
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
-  if (origin && origin !== new URL(request.url).origin) return json({ error: "Use the demo page to ask." }, 403);
+  if (origin && origin !== new URL(request.url).origin) return json({ error: "Use the project page to ask." }, 403);
   const raw = await request.text();
   if (raw.length > 4000) return json({ error: "The question is too long." }, 413);
   let question;

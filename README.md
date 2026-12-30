@@ -4,7 +4,7 @@ Answers questions from a set of documents and shows the exact words each answer 
 
 Live page: https://adnaneautomations.com/demos/ask-the-handbook/
 
-This is a public demo. Brindlewick Cycles and its handbook are made up.
+Brindlewick Cycles is an example company, and its handbook was written as sample data.
 
 ## How it works
 

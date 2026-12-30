@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ask the Handbook: document answers with proof, and an MCP server | Adnane R. Automations</title>
-  <meta name="description" content="Ask a made-up company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
+  <meta name="description" content="Ask an example company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/ask-the-handbook/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adnaneautomations.com/demos/ask-the-handbook/" />
   <meta property="og:title" content="Ask the Handbook: document answers with proof, and an MCP server" />
-  <meta property="og:description" content="Ask a made-up company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
+  <meta property="og:description" content="Ask an example company's handbook a question. Every answer shows the exact words it came from, and it says so when the handbook has no answer. The same search works from Claude over MCP." />
   <meta property="og:image" content="https://adnaneautomations.com/demos/ask-the-handbook/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,11 +31,11 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/work">← All projects</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
-    <span class="tag">Demo with made-up data</span>
+    <span class="tag">Sample data</span>
     <h1>Ask the Handbook</h1>
-    <p class="lead">Brindlewick Cycles is a made-up bike wholesaler with a short staff handbook. Ask it something. You get the answer with the exact words it came from, or a plain "not in the handbook".</p>
+    <p class="lead">Brindlewick Cycles is an example bike wholesaler with a short staff handbook. Ask it something. You get the answer with the exact words it came from, or a plain "not in the handbook".</p>
     <dl class="facts"><div><dt>Built with</dt><dd>Cloudflare Workers AI, MCP</dd></div><div><dt>Useful when</dt><dd>Staff keep asking the same questions</dd></div><div><dt>Test result</dt><dd>28 of 32 questions right, each answer with its source</dd></div></dl>
 
     <section class="panel">
@@ -64,7 +64,7 @@
 
     <section class="panel">
       <h2>Connect Claude to it</h2>
-      <p style="margin-top:0">The same search is available as an MCP server, the standard way to give an AI assistant access to a system. It only reads, and needs no login because the handbook is made up. In Claude Code:</p>
+      <p style="margin-top:0">The same search is available as an MCP server, the standard way to give an AI assistant access to a system. It only reads, and needs no login because it holds sample data only. In Claude Code:</p>
       <pre class="cmd">claude mcp add --transport http handbook https://adnaneautomations.com/mcp/handbook</pre>
       <p class="muted" style="margin-bottom:0">Then ask: "Use the handbook to tell me what to do with a damaged battery."</p>
       <figure style="margin-top:20px"><a href="claude-answer.png"><img class="shot" src="claude-answer.png" width="1400" height="550" loading="lazy" alt="Claude answers from the handbook: move the damaged battery to the outdoor box and tell the warehouse lead, with the sentence it relied on" /></a><figcaption>In Claude on the web, added as a custom connector. The answer comes with the exact sentence.</figcaption></figure>
@@ -74,7 +74,7 @@
     <section class="panel"><h2>The whole handbook</h2><div id="docs"></div></section>
 
     <section class="panel">
-      <h2>What this demo does not do</h2>
+      <h2>What it does not do</h2>
       <ul class="plain">
         <li>It has eight short documents. Large collections need a real search database, file parsing and access rights per user.</li>
         <li>It answers one question at a time and does not remember the previous one.</li>
@@ -86,7 +86,7 @@
       <p class="row" style="margin:14px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your own documents</a><a class="btn" href="https://github.com/AdnaneRkik/ask-the-handbook">Read the code</a></p>
     </section>
   </main>
-  <footer class="foot">Built by Adnane Rkik. Brindlewick Cycles and its handbook are made up.</footer>
+  <footer class="foot">Built by Adnane Rkik. Brindlewick Cycles is an example company.</footer>
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
@@ -128,7 +128,7 @@
           const r = await res.json();
           if (!res.ok) throw new Error(r.error);
           render(r);
-        } catch (e) { $("result").hidden = true; $("error").textContent = e instanceof SyntaxError || e instanceof TypeError ? "The demo could not be reached. Please try again in a moment." : e.message; $("error").hidden = false; }
+        } catch (e) { $("result").hidden = true; $("error").textContent = e instanceof SyntaxError || e instanceof TypeError ? "This page could not reach the server. Please try again in a moment." : e.message; $("error").hidden = false; }
         busy = false; $("go").disabled = false; $("go").textContent = "Ask";
       }
       $("form").onsubmit = (e) => { e.preventDefault(); const q = $("q").value.trim(); if (q) ask(q); else $("q").focus(); };
