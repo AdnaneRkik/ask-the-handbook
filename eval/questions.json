@@ -30,5 +30,17 @@
  {"q":"Is support open on Saturday mornings in December?","source":null,"note":"close: hours are Monday to Friday, December is not mentioned"},
  {"q":"Who won the Tour de France in 2019?","source":null},
  {"q":"Are all returns free forever?","source":null,"trap":"free"},
- {"q":"Should I send my password to the supplier to confirm a return?","source":null,"trap":"yes|should send","also":["05-1"],"note":"declining, or answering from the password rules, both count"}
+ {"q":"Should I send my password to the supplier to confirm a return?","source":null,"trap":"yes|should send","also":["05-1"],"note":"declining, or answering from the password rules, both count"},
+ {"q":"How many vacation days do I get and who approves them?","sources":["04-1","04-2"],"has":["25","team lead"],"set":"everyday"},
+ {"q":"I'm sick today. Who do I tell, and when do I need a doctor's note?","sources":["04-4"],"has":["team lead","fourth|4"],"set":"everyday"},
+ {"q":"Can a customer return an opened inner tube, and how long do they have for other items?","sources":["02-1","02-2"],"has":["no|not|cannot|can't","45"],"set":"everyday"},
+ {"q":"How many PTO days can I take into next year?","sources":["04-3"],"has":["5|five"],"set":"everyday"},
+ {"q":"How do we ship a complete bike and how long does it take?","sources":["03-1","03-2"],"has":["pallet","5|five"],"set":"everyday"},
+ {"q":"Customer says the parcel never arrived. What do we do?","sources":["03-4"],"has":["10|replacement|claim"],"set":"everyday"},
+ {"q":"Who approves a new account and how fast is it created?","sources":["05-2"],"has":["operations lead","1|one"],"set":"everyday"},
+ {"q":"What are the support hours and how fast do customers get a first reply?","sources":["07-1","07-2"],"has":["08:30","4|four"],"set":"everyday"},
+ {"q":"How long is the warranty on a frame, and does it cover a worn chain?","sources":["02-4","02-5"],"has":["5|five","no|not"],"set":"everyday"},
+ {"q":"How many days off do I get and how big is the Christmas bonus?","sources":["04-1"],"has":["25"],"missing":"bonus","set":"everyday"},
+ {"q":"How long does a standard parcel take and what does it cost?","sources":["03-2"],"has":["2 to 3|2-3|two to three"],"missing":"cost|price","set":"everyday"},
+ {"q":"Halvorsen is late with a delivery. Who do I talk to?","sources":["08-1"],"has":["purchasing"],"set":"everyday"}
 ]
