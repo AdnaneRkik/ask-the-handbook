@@ -1,5 +1,7 @@
 # Ask the Handbook
 
+[![Tests](https://github.com/AdnaneRkik/ask-the-handbook/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/ask-the-handbook/actions/workflows/tests.yml)
+
 Answers questions from a set of documents and shows the exact words each answer came from. When the documents do not say, it says so. The same search is available to AI assistants through an MCP server.
 
 Live page: https://adnaneautomations.com/demos/ask-the-handbook/
